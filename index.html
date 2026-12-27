@@ -1,336 +1,297 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đề Cương Tiếng Anh 7 - Lớp 7A7</title>
-<style>
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
-    color: #e6edf3;
-    margin: 0;
-    padding: 25px 15px;
-    line-height: 1.6;
-  }
-  .progress-container {
-    position: fixed; top: 0; left: 0; width: 100%; height: 6px;
-    background: #161b22; z-index: 9999;
-  }
-  .progress-bar {
-    height: 100%; background: linear-gradient(90deg, #2f81f7, #58a6ff);
-    width: 0%; transition: width 0.3s ease;
-    box-shadow: 0 0 10px rgba(88, 166, 255, 0.8);
-  }
-  .container {
-    max-width: 850px; margin: 10px auto; background: #1c2128;
-    padding: 30px; border-radius: 14px; border-top: 6px solid #2f81f7;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.7);
-  }
-  h1 {
-    text-align: center; color: #58a6ff; margin-bottom: 5px;
-    font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-  }
-  h2.section-title {
-    color: #58a6ff; border-bottom: 2px solid #30363d;
-    padding-bottom: 8px; margin-top: 35px; font-size: 1.3em;
-  }
-  .header-info {
-    text-align: center; font-size: 1.1em; margin-bottom: 25px;
-    font-weight: bold; color: #ffffff;
-  }
-  .status-badge {
-    display: inline-block; background: #22272e; color: #58a6ff;
-    padding: 5px 15px; border-radius: 20px; font-size: 0.9em;
-    margin-top: 8px; border: 1px solid #30363d;
-  }
-  select, input[type="text"], textarea, button.submit-btn {
-    width: 100%; padding: 14px; margin-top: 10px; font-size: 16px;
-    border-radius: 10px; box-sizing: border-box;
-    background-color: #161b22; color: #fff; border: 1px solid #30363d;
-    outline: none; transition: 0.3s;
-  }
-  select { border: 2px solid #2f81f7; cursor: pointer; font-weight: bold; }
-  select:focus, input[type="text"]:focus, textarea:focus {
-    border-color: #58a6ff; box-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
-  }
-  .question-box {
-    margin-bottom: 20px; padding: 20px; border: 1px solid #30363d;
-    border-radius: 12px; background: #22272e; transition: all 0.25s ease;
-  }
-  .question-box:hover { border-color: #58a6ff; }
-  .question-box.answered { border-left: 5px solid #2f81f7; background: #252b33; }
-  .question-title { font-weight: bold; margin-bottom: 14px; color: #79c0ff; font-size: 1.08em; }
-  .options label {
-    display: flex; align-items: center; margin-bottom: 10px; cursor: pointer;
-    padding: 12px 15px; border-radius: 8px; transition: 0.2s;
-    background: #2d333b; border: 1px solid transparent;
-  }
-  .options label:hover { background-color: #373e47; border-color: #58a6ff; transform: translateX(4px); }
-  input[type="radio"] { margin-right: 12px; transform: scale(1.3); accent-color: #2f81f7; cursor: pointer; }
-  button.submit-btn {
-    background: linear-gradient(90deg, #2f81f7, #1f6feb); color: white;
-    border: none; font-weight: bold; cursor: pointer; margin-top: 25px;
-    font-size: 18px; text-transform: uppercase; letter-spacing: 1px;
-    box-shadow: 0 4px 15px rgba(47, 129, 247, 0.4);
-  }
-  button.submit-btn:hover { background: linear-gradient(90deg, #388bfd, #2f81f7); transform: translateY(-2px); }
-  #resultBox {
-    display: none; margin-top: 30px; padding: 25px; border-radius: 12px;
-    font-size: 18px; background-color: #22272e; border: 2px solid #2f81f7; text-align: center;
-  }
-  .feedback { margin-top: 12px; padding: 12px; border-radius: 8px; font-size: 0.95em; display: none; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khảo Sát Công Nghệ 7 — Ôn Tập Cuối Kì I</title>
+  <style>
+    :root {
+      --bg-1: #edf7f2;
+      --bg-2: #eff4fb;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #253330;
+      --muted: #5d706c;
+      --accent: #4c9a84;
+      --accent-soft: #e0f3ed;
+      --ok: #2e8b6b;
+      --ok-bg: #e4f6ef;
+      --warn: #b4691e;
+      --warn-bg: #fff4e5;
+      --border: rgba(93, 112, 108, 0.18);
+      --shadow: 0 12px 32px rgba(45, 84, 72, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, #d8f1e6 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, #e2eafb 0%, transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      padding: 24px 16px 64px;
+    }
+
+    .wrap { max-width: 860px; margin: 0 auto; }
+
+    header {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .top-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    h1 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+    button {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    button:hover { transform: translateY(-1px); border-color: var(--accent); }
+    button:active { transform: scale(0.98); }
+
+    .note-banner {
+      background: var(--warn-bg);
+      border: 1px solid rgba(180, 105, 30, 0.25);
+      color: #6b4112;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; font-size: 0.88rem; color: var(--muted); }
+    .pill { background: var(--card); border: 1px solid var(--border); padding: 7px 12px; border-radius: 999px; }
+
+    .q-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(45, 84, 72, 0.05);
+    }
+
+    .q-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+    .q-title { font-weight: 650; line-height: 1.48; font-size: 0.98rem; }
+
+    .badge { flex-shrink: 0; font-size: 0.76rem; padding: 4px 9px; border-radius: 999px; font-weight: 600; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+
+    .opts { display: grid; gap: 8px; }
+
+    .opt {
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .opt.selected { background: var(--accent-soft); border-color: var(--accent); color: #195443; font-weight: 650; }
+    .opt.marked-key { outline: 2px solid rgba(46, 139, 107, 0.55); background: var(--ok-bg); }
+    .q-note { margin-top: 10px; font-size: 0.84rem; color: var(--warn); }
+
+    .footer-bar {
+      position: sticky;
+      bottom: 14px;
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <header>
+      <div class="top-row">
+        <div>
+          <h1>Công Nghệ 7 — Ôn Tập Cuối Kì I</h1>
+          <p class="sub">Phần trắc nghiệm đọc rõ · Giao diện xanh dịu mắt · Có âm thanh click nhẹ</p>
+        </div>
+        <button id="soundBtn" type="button">🔊 Click: Bật</button>
+      </div>
+      <div class="controls">
+        <button id="applyKhoanhBtn" type="button">Áp dụng đúng đáp án khoanh</button>
+        <button id="clearBtn" type="button">Xóa lựa chọn</button>
+      </div>
+    </header>
 
-<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="note-banner">
+      <strong>Lưu ý:</strong> Đề Công nghệ 7 có một số chỗ mờ/bị xoay/gạch chồng (đặc biệt Câu 1 Nhận biết và Câu 4–5 phần Thông hiểu), nên mình gắn nhãn <em>Cần kiểm tra lại</em> thay vì đoán bừa.
+    </div>
 
-<div class="container">
-  <h1>ĐỀ CƯƠNG TIẾNG ANH 7 (GIỮA KỲ I)</h1>
-  <div class="header-info">
-    Lớp 7A7 - Năm học 2026-2027<br>
-    <span class="status-badge" id="progressText">Tiến độ: 0/57 câu</span>
+    <div class="stats" id="stats"></div>
+    <main id="quiz"></main>
+
+    <div class="footer-bar">
+      <div id="scoreText">Chưa chấm điểm</div>
+      <button id="checkBtn" type="button">Kiểm tra theo dấu khoanh</button>
+    </div>
   </div>
 
-  <div class="question-box">
-    <label style="font-weight: bold; color: #fff; font-size: 1.1em;">👤 Chọn tên của bạn:</label>
-    <select id="studentName" onchange="playClick()">
-      <option value="">-- Bấm vào đây để chọn tên --</option>
-    </select>
-  </div>
+  <script>
+    const QUESTIONS = [
+      { id: 1, q: "CN — Nhận biết — Câu 1. Rừng có bao nhiêu vai trò chính với đời sống và sản xuất?", opts: ["A. 2", "B. 3", "C. 4", "D. 5"], key: "C", uncertain: true, note: "Ảnh bị mờ/lẹm đáp án ở phần đầu; cần đối chiếu lại đề gốc." },
+      { id: 2, q: "CN — Nhận biết — Câu 2. Rừng là nơi cư trú của:", opts: ["A. Các loài thực vật", "B. Các loài động vật", "C. Các loài vi sinh vật", "D. Các loài động, thực vật và vi sinh vật."], key: "D", uncertain: false },
+      { id: 3, q: "CN — Nhận biết — Câu 3. Rừng phân loại theo mục đích sử dụng gồm mấy loại?", opts: ["A. 2 loại", "B. 2 loại (sản xuất, phòng hộ)", "C. 3 loại (sản xuất, đặc dụng, phòng hộ)", "D. 4 loại"], key: "C", uncertain: false },
+      { id: 4, q: "CN — Nhận biết — Câu 4. Rừng phi lao (đảo Ngọc Vừng, Quảng Ninh) thuộc loại rừng nào?", opts: ["A. Rừng đặc dụng", "B. Rừng sản xuất", "C. Rừng phòng hộ", "D. Rừng phòng hộ và sản xuất."], key: "C", uncertain: false },
+      { id: 5, q: "CN — Nhận biết — Câu 5. Rừng Cúc Phương thuộc loại rừng nào?", opts: ["A. Rừng đặc dụng", "B. Rừng sản xuất", "C. Rừng phòng hộ", "D. Rừng đặc dụng và sản xuất."], key: "A", uncertain: false },
+      { id: 6, q: "CN — Nhận biết — Câu 6. Rừng Keo Trồng (Đồng Hỉ, Thái Nguyên) thuộc loại rừng nào?", opts: ["A. Rừng đặc dụng", "B. Rừng sản xuất", "C. Rừng phòng hộ", "D. Rừng đặc dụng và sản xuất."], key: "B", uncertain: false },
+      { id: 7, q: "CN — Nhận biết — Câu 7. Vườn Quốc gia Cúc Phương, Xuân Thủy, rừng tràm Trà Sư là loại rừng nào?", opts: ["A. Rừng sản xuất", "B. Rừng phòng hộ", "C. Rừng đặc dụng", "D. Rừng sản xuất và phòng hộ."], key: "C", uncertain: false },
+      { id: 8, q: "CN — Nhận biết — Câu 8. Ở miền Trung và miền Nam, thời vụ trồng rừng chính là:", opts: ["A. Mùa xuân và mùa hè", "B. Mùa xuân và mùa thu", "C. Trồng quanh năm", "D. Vào mùa mưa"], key: "D", uncertain: false },
+      { id: 9, q: "CN — Nhận biết — Câu 9. Công việc chuẩn bị đất trồng cây con có rễ là:", opts: ["A. 1, 2, 3, 4, 6", "B. 1, 2, 3, 5", "C. 1, 2, 3, 6", "D. 1, 2, 4, 5"], key: "B", uncertain: false },
+      { id: 10, q: "CN — Nhận biết — Câu 10. Rừng trồng phân tán làm rào bảo vệ bằng cách nào?", opts: ["A. Trồng dứa dại dày bao quanh khu", "B. Làm rào tre, nứa bao quanh khu", "C. Làm rào tre, nứa từng cây", "D. Trồng dứa dại từng cây"], key: "B", uncertain: false },
+      { id: 11, q: "CN — Câu 11. Mục đích chăm sóc cây rừng sau khi trồng là gì?", opts: ["A. Chịu khô hạn", "B. Tỉ lệ sống cao, sinh trưởng và phát triển nhanh", "C. Không sâu bệnh", "D. Rễ cắm chắc"], key: "B", uncertain: false },
+      { id: 12, q: "CN — Câu 12. Nguyên nhân khiến rừng sau trồng có tỉ lệ chết cao?", opts: ["A. Phát quang cỏ dại", "B. Không đủ ẩm để cây sinh trưởng và phát triển", "C. Vun đất", "D. Mật độ"], key: "B", uncertain: false },
+      { id: 13, q: "CN — Câu 13. Phát quang khi chăm sóc cây rừng mới trồng để:", opts: ["A. Cây con không bị cây hoang dại chèn ép", "B. Không gãy do mưa bão", "C. Bổ sung dinh dưỡng", "D. Cung cấp nước"], key: "A", uncertain: false },
+      { id: 14, q: "CN — Câu 14. Thứ tự trồng rừng bằng cây con rễ trần:", opts: ["A. Tạo lỗ -> Đặt cây -> Lấp nén lần 2 -> Vun gốc", "B. Tạo lỗ -> Đặt cây -> Vun gốc", "C. Tạo lỗ -> Đặt cây -> Lấp nén lần 1 -> Lấp nén lần 2 -> Vun gốc", "D. Tạo lỗ -> Đặt cây -> Lấp nén lần 2"], key: "C", uncertain: false },
+      { id: 15, q: "CN — Câu 15. Biểu hiện cây trồng thiếu phân bón:", opts: ["A. Còi cọc kém phát triển, vàng lá, năng suất thấp", "B. Nhiều lá", "C. Dễ bị côn trùng", "D. Lá sum xuê"], key: "A", uncertain: false },
+      { id: 16, q: "CN — Câu 16. Công việc chăm sóc cây trồng gồm mấy bước?", opts: ["A. 3", "B. 4", "C. 5", "D. 6"], key: "C", uncertain: false },
+      { id: 17, q: "CN — Thông hiểu — Câu 1. Vì sao rừng được ví như lá phổi xanh?", opts: ["A. Chắn gió bão", "B. Hấp thụ CO2 và thải ra O2 điều hòa khí hậu", "C. Cung cấp củi gỗ", "D. Bảo tồn gene"], key: "B", uncertain: false },
+      { id: 18, q: "CN — Thông hiểu — Câu 2. Mục đích của rừng đặc dụng là gì?", opts: ["A. Khai thác gỗ", "B. Bảo tồn nguồn gene, rừng nguyên sinh, nghiên cứu, di tích", "C. Bảo vệ nguồn nước", "D. Nghiên cứu khoa học"], key: "B", uncertain: false },
+      { id: 19, q: "CN — Thông hiểu — Câu 3. Mục đích của rừng phòng hộ là gì?", opts: ["A. Khai thác gỗ", "B. Bảo tồn gene", "C. Bảo vệ nguồn nước, đất, chống xói mòn, sa mạc hóa, lũ lụt", "D. Bảo tồn sinh vật"], key: "C", uncertain: false },
+      { id: 20, q: "CN — Thông hiểu — Câu 4–5 (Cần kiểm tra lại tờ giấy).", opts: ["A. Giữ vững cây trồng", "B. Cung cấp lớp đất có phân bón", "C. Giúp rễ phát triển", "D. Để bầu đất không lộ ra ngoài"], key: "D", uncertain: true, note: "Ảnh bị gạch xóa/chồng nhiều vòng ở Câu 4–5; không tự chấm bừa." },
+      { id: 21, q: "CN — Thông hiểu — Câu 6. Yêu cầu kĩ thuật tưới nước và bón phân khi chăm sóc:", opts: ["A. Bón nhiều đạm", "B. Phù hợp từng giai đoạn sinh trưởng của cây trồng", "C. Nhiều hơn nhu cầu", "D. Ít hơn nhu cầu"], key: "B", uncertain: false }
+    ];
 
-  <div id="quizContainer"></div>
+    const STORE_KEY = "survey_cn_7_answers";
+    let soundOn = true;
+    let showKeys = false;
+    const answers = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
 
-  <button class="submit-btn" onclick="nopBai()">NỘP BÀI & CHẤM ĐIỂM</button>
-  <div id="resultBox"></div>
-</div>
-
-<script>
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  let audioCtx;
-  function playClick() {
-    try {
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(680, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.04);
-      gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.04);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.04);
-    } catch (e) {}
-  }
-
-  const danhsach7A7 = [
-    "1. Phạm Thị Vân Anh", "2. Phạm Hoài Bảo", "3. Trần Phạm Gia Bảo", "4. Nguyễn Ngọc Diễm",
-    "5. Huỳnh Vũ Duy", "6. Võ Minh Duy", "7. Đỗ Lâm Hạnh Duyên", "8. Nguyễn Phan Khánh Duyên",
-    "9. Nguyễn Minh Đăng", "10. Võ Nguyễn Ngọc Giàu", "11. Võ Thị Nhã Hân", "12. Võ Minh Hiếu",
-    "13. Nguyễn Hoàng Kha", "14. Phan Hoàng Thái Lâm", "15. Nguyễn Hữu Bảo Long", "16. Huỳnh Duy Mạnh",
-    "17. Lê Thị Cẩm Mi", "18. Nguyễn Lâm Hải Nam", "19. Phạm Hoàng Phương Nghi", "20. Nguyễn Phương Khánh Ngọc",
-    "21. Nguyễn Trần Bảo Ngọc", "22. Trần Nguyễn Như Ngọc", "23. Lê Nhi", "24. Phạm Đỗ Huỳnh Như",
-    "25. Võ Minh Nhựt", "26. Lê Văn Hoàng Phi", "27. Ngô Văn Tài", "28. Lê Thanh Tân",
-    "29. Đỗ Huệ Thanh", "30. Phạm Huỳnh Thanh Thảo", "31. Nguyễn Trúc Thi", "32. Trần Hoàng Thiện",
-    "33. Huỳnh Anh Thư", "34. Trần Trung Tín", "35. Nguyễn Thị Ngọc Trân", "36. Nguyễn Minh Triệu",
-    "37. Phạm Thanh Vũ", "38. Lê Trần Hoàng Vy", "39. Đặng Ngọc Như Ý"
-  ];
-
-  const select = document.getElementById('studentName');
-  danhsach7A7.forEach(ten => {
-    let opt = document.createElement('option');
-    opt.value = ten; opt.innerHTML = ten;
-    select.appendChild(opt);
-  });
-
-  // 48 CÂU TRẮC NGHIỆM (Q1 - Q20 & Q25 - Q48)
-  const mcQuestions = [
-    { sec: "I. LISTENING (Part 1 & Part 2)", q: "Question 1 (Listening): Subjects Linda and her friends taught:", o: ["A. English and Arts", "B. English and music", "C. English and maths", "D. English and PE"], a: 2 },
-    { q: "Question 2 (Listening): Action they did for the elderly:", o: ["A. talked to", "B. cooked for", "C. read books to", "D. looked after"], a: 1 },
-    { q: "Question 3 (Listening): Items Tom and his friends picked up:", o: ["A. books and paper", "B. bottles and books", "C. paper and bottles", "D. used clothes"], a: 2 },
-    { q: "Question 4 (Listening): Other activity Tom and his friends did:", o: ["A. grew some trees", "B. tutored maths", "C. cleaned schools", "D. picked up trash"], a: 0 },
-    { q: "Question 5 (Listening): Benefits of volunteer activities for Tom and his friends:", o: ["A. having a lot of fun", "B. feeling useful", "C. being strong", "D. learning some skills"], a: 3 },
-    { q: "Question 6 (True/False): Having lots of study time while camping.", o: ["A. True (T)", "B. False (F)"], a: 1 },
-    { q: "Question 7 (True/False): Building sandcastles when camping near the beach.", o: ["A. True (T)", "B. False (F)"], a: 0 },
-    { q: "Question 8 (True/False): Having dinner by an open fire.", o: ["A. True (T)", "B. False (F)"], a: 0 },
-    { q: "Question 9 (True/False): Having TVs or computers at the campsite.", o: ["A. True (T)", "B. False (F)"], a: 1 },
-    { q: "Question 10 (True/False): Bringing water along when camping.", o: ["A. True (T)", "B. False (F)"], a: 0 },
-
-    { sec: "II. LANGUAGE FOCUS (Pronunciation & Multiple Choice)", q: "Question 11 (Pronunciation -ed):", o: ["A. needed", "B. planted", "C. developed", "D. collected"], a: 2 },
-    { q: "Question 12 (Pronunciation -ed):", o: ["A. cooked", "B. cleaned", "C. watched", "D. washed"], a: 1 },
-    { q: "Question 13 (Pronunciation 'f' sound):", o: ["A. active", "B. breakfast", "C. food", "D. affect"], a: 0 },
-    { q: "Question 14: Big bookshelf - he loves ______ old books.", o: ["A. going", "B. playing", "C. collecting", "D. doing"], a: 2 },
-    { q: "Question 15: To stay ______, eat more vegetables, fruit and fish.", o: ["A. health", "B. healthy", "C. unhealthy", "D. healthily"], a: 1 },
-    { q: "Question 16: Caring for pets helps children learn to take on ______.", o: ["A. responsibly", "B. responsible", "C. responsibility", "D. irresponsible"], a: 2 },
-    { q: "Question 17: Extreme weather ______ your skin condition.", o: ["A. exercises", "B. avoids", "C. affects", "D. keeps"], a: 2 },
-    { q: "Question 18: Picking ______ litter to save the environment.", o: ["A. over", "B. in", "C. on", "D. up"], a: 3 },
-    { q: "Question 19: We ______ old textbooks to children in rural areas.", o: ["A. tutor", "B. use", "C. water", "D. donate"], a: 3 },
-    { q: "Question 20: She goes to the judo club every weekend. Her hobby is ______.", o: ["A. making models", "B. gardening", "C. playing sports", "D. doing judo"], a: 3 },
-
-    { sec: "III. READING (Cloze Texts & Comprehension)", q: "Question 25 (Reading Part 1 - Blank 25): ...reading [25] village children...", o: ["A. tutor", "B. tutored", "C. tutoring", "D. tutors"], a: 2 },
-    { q: "Question 26 (Reading Part 1 - Blank 26): ...cooking food for the [26]...", o: ["A. rich", "B. needy", "C. young", "D. tidy"], a: 1 },
-    { q: "Question 27 (Reading Part 1 - Blank 27): ...reasons [27] teenagers want to volunteer.", o: ["A. what", "B. when", "C. why", "D. who"], a: 2 },
-    { q: "Question 28 (Reading Part 1 - Blank 28): ...most popular volunteer [28]...", o: ["A. activities", "B. jobs", "C. work", "D. do"], a: 0 },
-    { q: "Question 29 (Reading Part 1 - Blank 29): ...collect and donate [29]...", o: ["A. clothes", "B. books", "C. vegetables", "D. food"], a: 1 },
-    { q: "Question 30 (Reading Part 2 - Blank 30): Idea of collecting [30] for homeless children...", o: ["A. books", "B. stamps", "C. coins", "D. clothes"], a: 0 },
-    { q: "Question 31 (Reading Part 2 - Blank 31): ...celebrate [31] special birthday party.", o: ["A. the", "B. a", "C. an", "D. that"], a: 1 },
-    { q: "Question 32 (Reading Part 2 - Blank 32): ...a book [32] any kinds...", o: ["A. to", "B. on", "C. of", "D. for"], a: 2 },
-    { q: "Question 33 (Reading Part 2 - Blank 33): ...help with collecting and [33] books...", o: ["A. send", "B. sending", "C. sent", "D. to send"], a: 1 },
-    { q: "Question 34 (Reading Part 2 - Blank 34): ...help them stay [34]...", o: ["A. fit", "B. good", "C. bad", "D. healthy"], a: 3 },
-    { q: "Question 35 (Reading Part 3): To have a healthy body, you should ______.", o: ["A. eat junk food", "B. put on weight", "C. have a healthy diet", "D. not consume nutrients"], a: 2 },
-    { q: "Question 36 (Reading Part 3): Skipping breakfast is ______ for your health.", o: ["A. good", "B. bad", "C. necessary", "D. important"], a: 1 },
-    { q: "Question 37 (Reading Part 3): Which is NOT keeping your body in good health?", o: ["A. smoking", "B. cycling", "C. jogging", "D. running"], a: 0 },
-    { q: "Question 38 (Reading Part 3): Managing stress can help people ______.", o: ["A. have a good body", "B. live longer", "C. sleep enough time", "D. stay healthy"], a: 0 },
-    { q: "Question 39 (Reading Part 3): Which statement is NOT TRUE according to the text?", o: ["A. Eating healthy and exercising are tips to stay healthy.", "B. Water is important for your health.", "C. Getting enough sleep can make you happier.", "D. It's difficult to maintain a healthy body."], a: 3 },
-    { q: "Question 40 (Reading Part 4): In 2019, Spain was rank number ______ in health.", o: ["A. one", "B. two", "C. ten", "D. three"], a: 0 },
-    { q: "Question 41 (Reading Part 4): The Mediterranean diet includes ______.", o: ["A. lots of vegetables", "B. red meat", "C. potato soup", "D. fats"], a: 0 },
-    { q: "Question 42 (Reading Part 4): Compared to the rest of the world, Spanish people ______.", o: ["A. have more diseases", "B. have fewer diseases", "C. do not have diseases", "D. have a lot of diseases"], a: 1 },
-    { q: "Question 43 (Reading Part 4): What major factor makes the Spanish happy?", o: ["A. Mediterranean diet", "B. Delicious seafood", "C. Beautiful weather", "D. diseases"], a: 2 },
-    { q: "Question 44 (Reading Part 4): The Spanish enjoy ______ of life.", o: ["A. good food", "B. simple pleasures", "C. good education", "D. proteins"], a: 1 },
-
-    { sec: "IV. WRITING - Part 1 (Find the Incorrect Underlined Word)", q: "Question 45: We [A. picks up] [B. litter] at the local [C. park] every [D. Sunday].", o: ["A. picks up (sửa thành: pick up)", "B. litter", "C. park", "D. Sunday"], a: 0 },
-    { q: "Question 46: My brother [A. loves] [B. play] chess [C. when] he [D. has] free time.", o: ["A. loves", "B. play (sửa thành: playing)", "C. when", "D. has"], a: 1 },
-    { q: "Question 47: She [A. starts] her [B. hobby] [C. three] years [D. ago].", o: ["A. starts (sửa thành: started)", "B. hobby", "C. three", "D. ago"], a: 0 },
-    { q: "Question 48: Acne [A. cause] black [B. and] white [C. pimples] on [D. the] face.", o: ["A. cause (sửa thành: causes)", "B. and", "C. pimples", "D. the"], a: 0 }
-  ];
-
-  // 13 CÂU TỰ LUẬN ĐIỀN TỪ & VIẾT CÂU (Q21-24, Q49-56 & Email)
-  const textQuestions = [
-    { sec: "II. LANGUAGE FOCUS - Part 3 (Verb Forms Q21 - Q24)", q: "Question 21: Chia động từ trong ngoặc: ...because she enjoys (meet) ______ people.", ans: ["meeting"], display: "meeting (Sau enjoy + V-ing)" },
-    { q: "Question 22: Chia động từ trong ngoặc: I (cannot) ______ ride a bike when I was six.", ans: ["couldn't", "could not"], display: "couldn't / could not (Quá khứ đơn với 'when I was six')" },
-    { q: "Question 23: Chia động từ trong ngoặc: My father (do) ______ exercise every morning, so he is healthy.", ans: ["does"], display: "does (Hiện tại đơn, chủ ngữ số ít 'My father')" },
-    { q: "Question 24: Chia động từ trong ngoặc: Minh (have) ______ a drawing lesson yesterday.", ans: ["had"], display: "had (Quá khứ đơn với 'yesterday')" },
-
-    { sec: "IV. WRITING - Part 2 (Rewrite & Order Sentences Q49 - Q56)", q: "Question 49: Viết lại câu dùng 'dislikes': (Lan doesn't like to run in the morning) -> Lan dislikes...", ans: ["lan dislikes running in the morning", "running in the morning"], display: "Lan dislikes running in the morning." },
-    { q: "Question 50: Viết lại câu dùng 'dislikes': (She doesn't like to play games) -> She dislikes...", ans: ["she dislikes playing games", "playing games"], display: "She dislikes playing games." },
-    { q: "Question 51: Ghép thành 1 câu đơn (My dad + My mom thích làm vườn):", ans: ["my dad and my mom like gardening", "my dad and mom like gardening"], display: "My dad and my mom like gardening. (Lưu ý: Chủ ngữ 2 người số nhiều nên động từ 'like' KHÔNG có s/ed)" },
-    { q: "Question 52: Ghép thành 1 câu đơn (Susan đọc sách + làm bài tập sau giờ học):", ans: ["susan reads books and does her homework after school"], display: "Susan reads books and does her homework after school. (Lưu ý: 'reads' phải có 's')" },
-    { q: "Question 53: Sắp xếp từ: every day / exercise / keep fit / You / to / should do /.", ans: ["you should do exercise every day to keep fit"], display: "You should do exercise every day to keep fit." },
-    { q: "Question 54: Sắp xếp từ: your / eye drops / tired eyes / You / for / can use /.", ans: ["you can use eye drops for your tired eyes"], display: "You can use eye drops for your tired eyes." },
-    { q: "Question 55: Sắp xếp từ: are not / health / and / Fast food / good for / soft drinks /.", ans: ["fast food and soft drinks are not good for health", "soft drinks and fast food are not good for health"], display: "Fast food and soft drinks are not good for health." },
-    { q: "Question 56: Sắp xếp từ: keep you / and active / Physical activities / strong / help /.", ans: ["physical activities help keep you strong and active"], display: "Physical activities help keep you strong and active." },
-
-    { sec: "IV. WRITING - Part 3 (Write an Email to Tom)", q: "Email (Khoảng 70 từ): Viết tiếp nội dung email cho Tom kể về hoạt động mùa hè năm ngoái (nursing home, read books, chat with the elderly, played games...):", isEmail: true, keys: ["nursing home", "elderly", "read", "books", "chat", "games", "happy", "pleased", "trees", "clean", "donate"], display: "We went to a nursing home to read books and chat with the elderly. I felt very happy when old people here were not lonely. We also played games with them. They helped me feel pleased and useful." }
-  ];
-
-  const container = document.getElementById('quizContainer');
-  let html = '';
-
-  mcQuestions.forEach((item, index) => {
-    if (item.sec) html += `<h2 class="section-title">${item.sec}</h2>`;
-    html += `<div class="question-box" id="mc_box_${index}">
-               <div class="question-title">${item.q}</div>
-               <div class="options">`;
-    item.o.forEach((opt, optIndex) => {
-      html += `<label><input type="radio" name="mc_${index}" value="${optIndex}" onclick="capNhatTienDo('mc_box_${index}')"> <span>${opt}</span></label>`;
-    });
-    html += `</div><div id="mc_fb_${index}" class="feedback"></div></div>`;
-  });
-
-  textQuestions.forEach((item, index) => {
-    if (item.sec) html += `<h2 class="section-title">${item.sec}</h2>`;
-    html += `<div class="question-box" id="txt_box_${index}">
-               <div class="question-title">${item.q}</div>`;
-    if (item.isEmail) {
-      html += `<textarea id="txt_${index}" rows="4" placeholder="Nhập đoạn văn tiếng Anh của bạn vào đây..." oninput="capNhatTienDo('txt_box_${index}')"></textarea>`;
-    } else {
-      html += `<input type="text" id="txt_${index}" placeholder="Nhập câu trả lời..." oninput="capNhatTienDo('txt_box_${index}')">`;
-    }
-    html += `<div id="txt_fb_${index}" class="feedback"></div></div>`;
-  });
-
-  container.innerHTML = html;
-
-  function capNhatTienDo(boxId) {
-    playClick();
-    document.getElementById(boxId).classList.add('answered');
-    let daLam = 0;
-    const tongCau = mcQuestions.length + textQuestions.length;
-    for (let i = 0; i < mcQuestions.length; i++) {
-      if (document.querySelector(`input[name="mc_${i}"]:checked`)) daLam++;
-    }
-    for (let j = 0; j < textQuestions.length; j++) {
-      if (document.getElementById(`txt_${j}`).value.trim() !== '') daLam++;
-    }
-    const percent = (daLam / tongCau) * 100;
-    document.getElementById('progressBar').style.width = percent + '%';
-    document.getElementById('progressText').innerText = `Tiến độ: ${daLam}/${tongCau} câu`;
-  }
-
-  function cleanStr(str) {
-    return str.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").replace(/\s+/g, " ").trim();
-  }
-
-  function nopBai() {
-    playClick();
-    const ten = document.getElementById('studentName').value;
-    if (!ten) {
-      alert("⚠️ Vui lòng chọn tên của bạn ở đầu trang trước khi nộp bài!");
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+    let audioCtx = null;
+    function playClick() {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(240, audioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.055);
+      } catch (_) {}
     }
 
-    let soCauDung = 0;
-    const tongCau = mcQuestions.length + textQuestions.length;
+    function save() { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); }
 
-    // Chấm Trắc Nghiệm
-    mcQuestions.forEach((item, index) => {
-      const selected = document.querySelector(`input[name="mc_${index}"]:checked`);
-      const fb = document.getElementById(`mc_fb_${index}`);
-      fb.style.display = 'block';
-      if (selected && parseInt(selected.value) === item.a) {
-        soCauDung++;
-        fb.innerHTML = `✔️ Chính xác! Đáp án: <b>${item.o[item.a]}</b>`;
-        fb.style.backgroundColor = '#122d1f'; fb.style.color = '#56d364';
-      } else {
-        fb.innerHTML = `❌ Chưa đúng! Đáp án chuẩn là: <b>${item.o[item.a]}</b>`;
-        fb.style.backgroundColor = '#3d171a'; fb.style.color = '#f85149';
-      }
-    });
+    function render() {
+      const quiz = document.getElementById("quiz");
+      quiz.innerHTML = "";
+      let answered = 0, matched = 0, uncertainCount = 0;
 
-    // Chấm Tự Luận
-    textQuestions.forEach((item, index) => {
-      const rawVal = document.getElementById(`txt_${index}`).value;
-      const val = cleanStr(rawVal);
-      const fb = document.getElementById(`txt_fb_${index}`);
-      fb.style.display = 'block';
+      QUESTIONS.forEach((item) => {
+        if (item.uncertain) uncertainCount++;
+        const picked = answers[item.id];
+        if (picked) answered++;
+        if (picked === item.key) matched++;
 
-      if (item.isEmail) {
-        let match = 0;
-        item.keys.forEach(k => { if (val.includes(k)) match++; });
-        if (match >= 3) {
-          soCauDung++;
-          fb.innerHTML = `✔️ Tốt lắm! Bài viết của bạn có chứa các ý chính hợp lý.<br><i>Bài mẫu tham khảo: ${item.display}</i>`;
-          fb.style.backgroundColor = '#122d1f'; fb.style.color = '#56d364';
-        } else {
-          fb.innerHTML = `⚠️ Bài viết còn ngắn hoặc thiếu từ khóa.<br><i>Bài mẫu tham khảo: <b>${item.display}</b></i>`;
-          fb.style.backgroundColor = '#3b2e12'; fb.style.color = '#e3b341';
+        const card = document.createElement("section");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-head">
+            <div class="q-title">${item.q}</div>
+            <span class="badge ${item.uncertain ? "badge-warn" : "badge-ok"}">${item.uncertain ? "Cần kiểm tra lại" : "Rõ trên ảnh"}</span>
+          </div>
+        `;
+
+        const opts = document.createElement("div");
+        opts.className = "opts";
+        item.opts.forEach((text) => {
+          const letter = text.trim().charAt(0);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          if (picked === letter) btn.classList.add("selected");
+          if (showKeys && item.key === letter) btn.classList.add("marked-key");
+          btn.textContent = text;
+          btn.onclick = () => {
+            playClick();
+            answers[item.id] = letter;
+            save();
+            render();
+          };
+          opts.appendChild(btn);
+        });
+
+        card.appendChild(opts);
+        if (item.note) {
+          const n = document.createElement("div");
+          n.className = "q-note";
+          n.textContent = "Ghi chú: " + item.note;
+          card.appendChild(n);
         }
-      } else {
-        const isCorrect = item.ans.some(a => cleanStr(a) === val);
-        if (isCorrect) {
-          soCauDung++;
-          fb.innerHTML = `✔️ Chính xác! (<b>${item.display}</b>)`;
-          fb.style.backgroundColor = '#122d1f'; fb.style.color = '#56d364';
-        } else {
-          fb.innerHTML = `❌ Sai hoặc lệch chính tả! Đáp án chuẩn: <b>${item.display}</b>`;
-          fb.style.backgroundColor = '#3d171a'; fb.style.color = '#f85149';
-        }
-      }
-    });
+        quiz.appendChild(card);
+      });
 
-    const diemHe10 = ((soCauDung / tongCau) * 10).toFixed(1);
-    const res = document.getElementById('resultBox');
-    res.style.display = 'block';
-    res.innerHTML = `<h2 style="color:#fff; margin-top:0;">KẾT QUẢ BÀI LÀM MÔN TIẾNG ANH 7</h2>
-                     <b style="font-size:1.2em;">👤 Học sinh: <span style="color:#58a6ff">${ten}</span></b><br>
-                     <p style="margin:8px 0;">Số câu đúng: <b>${soCauDung}/${tongCau}</b> câu</p>
-                     <h1 style="margin:10px 0; color:#58a6ff; font-size:3.2em;">${diemHe10}<span style="font-size:0.45em; color:#8b949e;">/10 điểm</span></h1>
-                     <button onclick="location.reload()" style="background:#2d333b; color:#fff; border:1px solid #58a6ff; padding:10px 25px; border-radius:8px; cursor:pointer; font-weight:bold; margin-top:10px;">🔄 Làm lại từ đầu</button>`;
-    res.scrollIntoView({ behavior: "smooth" });
-  }
-</script>
+      document.getElementById("stats").innerHTML = `
+        <span class="pill">Đã chọn: <strong>${answered}/${QUESTIONS.length}</strong></span>
+        <span class="pill">Chỗ cần kiểm tra lại: <strong>${uncertainCount}</strong></span>
+      `;
+      document.getElementById("scoreText").textContent = `Khớp dấu khoanh: ${matched}/${QUESTIONS.length} câu`;
+    }
+
+    document.getElementById("applyKhoanhBtn").onclick = () => {
+      playClick();
+      QUESTIONS.forEach((item) => { answers[item.id] = item.key; });
+      save(); render();
+    };
+
+    document.getElementById("clearBtn").onclick = () => {
+      playClick();
+      QUESTIONS.forEach((item) => delete answers[item.id]);
+      save(); render();
+    };
+
+    document.getElementById("checkBtn").onclick = () => {
+      playClick(); showKeys = !showKeys; render();
+    };
+
+    document.getElementById("soundBtn").onclick = () => {
+      soundOn = !soundOn;
+      document.getElementById("soundBtn").textContent = soundOn ? "🔊 Click: Bật" : "🔇 Click: Tắt";
+      playClick();
+    };
+
+    render();
+  </script>
 </body>
 </html>
